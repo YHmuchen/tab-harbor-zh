@@ -46,7 +46,7 @@
       };
       image.onerror = () => {
         URL.revokeObjectURL(objectUrl);
-        reject(new Error('Could not read image'));
+        reject(new Error('无法读取图片'));
       };
       image.src = objectUrl;
     });
@@ -54,7 +54,7 @@
 
   async function compressImageFileForStorage(file, options = {}) {
     if (!file || !String(file.type || '').startsWith('image/')) {
-      throw new Error('Please choose an image file');
+      throw new Error('请选择图片文件');
     }
 
     const maxBytes = Math.max(32 * 1024, Number(options.maxBytes) || MAX_BACKGROUND_BYTES);
@@ -64,7 +64,7 @@
     const context = canvas.getContext('2d', { alpha: false });
 
     if (!context) {
-      throw new Error('Could not prepare image compression');
+      throw new Error('无法准备图片压缩');
     }
 
     let bestDataUrl = '';
@@ -98,10 +98,10 @@
     }
 
     if (bestDataUrl) {
-      throw new Error(`Image is too large even after compression (${Math.ceil(bestBytes / 1024)} KB)`);
+      throw new Error(`图片压缩后仍然过大 (${Math.ceil(bestBytes / 1024)} KB)`);
     }
 
-    throw new Error('Could not compress image');
+    throw new Error('无法压缩图片');
   }
 
   const api = {

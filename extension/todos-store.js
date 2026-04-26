@@ -19,7 +19,7 @@
 
   function createTodo(todos, { title, description = '' }) {
     const cleanTitle = String(title || '').trim();
-    if (!cleanTitle) throw new Error('Todo title is required');
+    if (!cleanTitle) throw new Error('待办标题为必填');
 
     const nextTodo = {
       id: `todo-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,

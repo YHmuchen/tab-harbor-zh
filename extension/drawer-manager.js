@@ -180,7 +180,7 @@ function renderTodoArchiveItem(todo) {
         <div class="archive-item-title">${todo.title}</div>
         <span class="archive-item-date">${ago}</span>
       </div>
-      <button class="archive-item-delete" type="button" data-action="delete-todo-archive" data-todo-id="${todo.id}" aria-label="Delete archived todo" title="Delete archived todo">
+      <button class="archive-item-delete" type="button" data-action="delete-todo-archive" data-todo-id="${todo.id}" aria-label="删除已归档待办" title="删除已归档待办">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" /></svg>
       </button>
     </div>`;
@@ -189,7 +189,7 @@ function renderTodoArchiveItem(todo) {
 function renderTodoListItem(todo, { dragEnabled = true } = {}) {
   const ago = timeAgo(todo.createdAt);
   const dragHandle = dragEnabled
-    ? `<button class="drawer-reorder-handle" type="button" data-drag-handle="todo" aria-label="Drag to reorder todo">
+    ? `<button class="drawer-reorder-handle" type="button" data-drag-handle="todo" aria-label="拖拽排序待办">
         ${ICONS.move}
       </button>`
     : '';
@@ -211,12 +211,12 @@ function renderTodoDetail(todo) {
     <div class="todo-detail">
       <button class="todo-back-btn" type="button" data-action="close-todo-detail">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" /></svg>
-        Back to list
+        返回列表
       </button>
       <div class="todo-detail-card">
         <h3>${todo.title}</h3>
-        <p>${todo.description || 'Add a note when this task needs more context.'}</p>
-        <div class="todo-detail-meta">Created ${timeAgo(todo.createdAt)}</div>
+        <p>${todo.description || '当任务需要更多背景信息时，在这里添加备注。'}</p>
+        <div class="todo-detail-meta">创建于 ${timeAgo(todo.createdAt)}</div>
       </div>
     </div>`;
 }
@@ -343,10 +343,10 @@ async function renderDeferredColumn() {
     column.classList.toggle('open', deferredPanelOpen);
     column.setAttribute('aria-hidden', String(!deferredPanelOpen));
     trigger.setAttribute('aria-expanded', String(deferredPanelOpen));
-    trigger.setAttribute('aria-label', deferredPanelOpen ? 'Close saved for later' : 'Open saved for later');
+    trigger.setAttribute('aria-label', deferredPanelOpen ? '关闭稍后阅读' : '打开稍后阅读');
     if (todoTrigger) {
       todoTrigger.setAttribute('aria-expanded', String(deferredPanelOpen && drawerView === 'todos'));
-      todoTrigger.setAttribute('aria-label', deferredPanelOpen && drawerView === 'todos' ? 'Close todos' : 'Open todos');
+      todoTrigger.setAttribute('aria-label', deferredPanelOpen && drawerView === 'todos' ? '关闭待办' : '打开待办');
     }
     overlay.hidden = !deferredPanelOpen;
     overlay.classList.toggle('visible', deferredPanelOpen);
@@ -388,7 +388,7 @@ async function renderDeferredColumn() {
         );
 
     if (filteredActive.length > 0) {
-      countEl.textContent = `${active.length} item${active.length !== 1 ? 's' : ''}`;
+      countEl.textContent = `${active.length} 项`;
       list.innerHTML = filteredActive.map(item => renderDeferredItem(item)).join('');
       list.style.display = 'block';
       empty.style.display = 'none';
@@ -452,7 +452,7 @@ function renderDeferredItem(item) {
   const fallbackLabel = drawerGetFallbackLabel(item.title || item.url, iconData.hostname);
   const ago = timeAgo(item.savedAt);
   const dragHandle = !savedSearchQuery.trim()
-    ? `<button class="drawer-reorder-handle" type="button" data-drag-handle="saved" aria-label="Drag to reorder saved page">
+    ? `<button class="drawer-reorder-handle" type="button" data-drag-handle="saved" aria-label="拖拽排序已保存页面">
         ${ICONS.move}
       </button>`
     : '';
@@ -471,10 +471,10 @@ function renderDeferredItem(item) {
         </div>
       </div>
       <div class="deferred-actions">
-        <button class="deferred-action-btn deferred-restore" type="button" data-action="restore-deferred" data-deferred-id="${item.id}" aria-label="Open again" title="Open again">
+        <button class="deferred-action-btn deferred-restore" type="button" data-action="restore-deferred" data-deferred-id="${item.id}" aria-label="重新打开" title="重新打开">
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" /></svg>
         </button>
-        <button class="deferred-action-btn deferred-dismiss" type="button" data-action="dismiss-deferred" data-deferred-id="${item.id}" aria-label="Archive" title="Archive">
+        <button class="deferred-action-btn deferred-dismiss" type="button" data-action="dismiss-deferred" data-deferred-id="${item.id}" aria-label="归档" title="归档">
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" /></svg>
         </button>
         ${dragHandle}
@@ -492,7 +492,7 @@ function renderArchiveItem(item) {
         </a>
         <span class="archive-item-date">${ago}</span>
       </div>
-      <button class="archive-item-delete" type="button" data-action="delete-archive-item" data-archive-id="${item.id}" aria-label="Delete from archive" title="Delete from archive">
+      <button class="archive-item-delete" type="button" data-action="delete-archive-item" data-archive-id="${item.id}" aria-label="从归档中删除" title="从归档中删除">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" /></svg>
       </button>
     </div>`;

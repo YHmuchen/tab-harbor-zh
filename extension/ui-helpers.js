@@ -144,13 +144,13 @@ function checkAndShowEmptyState() {
           <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
         </svg>
       </div>
-      <div class="empty-title">Inbox zero, but for tabs.</div>
-      <div class="empty-subtitle">You're free.</div>
+      <div class="empty-title">标签页清零，收件箱级别的清爽。</div>
+      <div class="empty-subtitle">一身轻松。</div>
     </div>
   `;
 
   const countEl = document.getElementById('openTabsSectionCount');
-  if (countEl) countEl.textContent = '0 domains';
+  if (countEl) countEl.textContent = '0 个域名';
 }
 
 function timeAgo(dateStr) {
@@ -161,22 +161,22 @@ function timeAgo(dateStr) {
   const diffHours = Math.floor((now - then) / 3600000);
   const diffDays = Math.floor((now - then) / 86400000);
 
-  if (diffMins < 1) return 'just now';
-  if (diffMins < 60) return diffMins + ' min ago';
-  if (diffHours < 24) return diffHours + ' hr' + (diffHours !== 1 ? 's' : '') + ' ago';
-  if (diffDays === 1) return 'yesterday';
-  return diffDays + ' days ago';
+  if (diffMins < 1) return '刚刚';
+  if (diffMins < 60) return diffMins + ' 分钟前';
+  if (diffHours < 24) return diffHours + ' 小时前';
+  if (diffDays === 1) return '昨天';
+  return diffDays + ' 天前';
 }
 
 function getGreeting() {
   const hour = new Date().getHours();
-  if (hour < 12) return 'Good morning';
-  if (hour < 17) return 'Good afternoon';
-  return 'Good evening';
+  if (hour < 12) return '早上好';
+  if (hour < 17) return '下午好';
+  return '晚上好';
 }
 
 function getDateDisplay() {
-  return new Date().toLocaleDateString('en-US', {
+  return new Date().toLocaleDateString('zh-CN', {
     weekday: 'long',
     year: 'numeric',
     month: 'long',
@@ -248,9 +248,9 @@ const FRIENDLY_DOMAINS = {
   'www.huggingface.co': 'Hugging Face',
   'producthunt.com': 'Product Hunt',
   'www.producthunt.com': 'Product Hunt',
-  'xiaohongshu.com': 'RedNote',
-  'www.xiaohongshu.com': 'RedNote',
-  'local-files': 'Local Files',
+  'xiaohongshu.com': '小红书',
+  'www.xiaohongshu.com': '小红书',
+  'local-files': '本地文件',
 };
 
 function friendlyDomain(hostname) {
@@ -258,10 +258,10 @@ function friendlyDomain(hostname) {
   if (FRIENDLY_DOMAINS[hostname]) return FRIENDLY_DOMAINS[hostname];
 
   if (hostname.endsWith('.substack.com') && hostname !== 'substack.com') {
-    return capitalize(hostname.replace('.substack.com', '')) + "'s Substack";
+    return capitalize(hostname.replace('.substack.com', '')) + ' 的 Substack';
   }
   if (hostname.endsWith('.github.io')) {
-    return capitalize(hostname.replace('.github.io', '')) + ' (GitHub Pages)';
+    return capitalize(hostname.replace('.github.io', '')) + ' (GitHub Pages 站点)';
   }
 
   const clean = hostname
@@ -329,7 +329,7 @@ function smartTitle(title, url) {
 
   if ((hostname === 'x.com' || hostname === 'twitter.com' || hostname === 'www.x.com') && pathname.includes('/status/')) {
     const username = pathname.split('/')[1];
-    if (username) return titleIsUrl ? `Post by @${username}` : title;
+    if (username) return titleIsUrl ? `@${username} 的帖子` : title;
   }
 
   if (hostname === 'github.com' || hostname === 'www.github.com') {
@@ -344,14 +344,14 @@ function smartTitle(title, url) {
   }
 
   if ((hostname === 'www.youtube.com' || hostname === 'youtube.com') && pathname === '/watch') {
-    if (titleIsUrl) return 'YouTube Video';
+    if (titleIsUrl) return 'YouTube 视频';
   }
 
   if ((hostname === 'www.reddit.com' || hostname === 'reddit.com' || hostname === 'old.reddit.com') && pathname.includes('/comments/')) {
     const parts = pathname.split('/').filter(Boolean);
     const subIdx = parts.indexOf('r');
     if (subIdx !== -1 && parts[subIdx + 1] && titleIsUrl) {
-      return `r/${parts[subIdx + 1]} post`;
+      return `r/${parts[subIdx + 1]} 帖子`;
     }
   }
 

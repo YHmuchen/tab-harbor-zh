@@ -44,8 +44,8 @@ const FOCUSABLE_SELECTOR = [
 
 const THEMES = {
   paper: {
-    name: 'Paper',
-    meta: 'Warm neutral',
+    name: '纸张',
+    meta: '暖中性',
     vars: {
       '--ink': '#1a1613',
       '--paper': '#f8f5f0',
@@ -66,8 +66,8 @@ const THEMES = {
     },
   },
   sage: {
-    name: 'Sage',
-    meta: 'Soft green',
+    name: '鼠尾草',
+    meta: '柔绿',
     vars: {
       '--ink': '#172018',
       '--paper': '#eef2eb',
@@ -88,8 +88,8 @@ const THEMES = {
     },
   },
   mist: {
-    name: 'Mist',
-    meta: 'Cool neutral',
+    name: '薄雾',
+    meta: '冷中性',
     vars: {
       '--ink': '#161c21',
       '--paper': '#eef2f5',
@@ -110,8 +110,8 @@ const THEMES = {
     },
   },
   blush: {
-    name: 'Blush',
-    meta: 'Soft clay',
+    name: '腮红',
+    meta: '柔陶',
     vars: {
       '--ink': '#201716',
       '--paper': '#f6efec',
@@ -305,7 +305,7 @@ function renderThemeMenu() {
   transparencyRange.value = String(themePreferences.surfaceOpacity);
   transparencyValue.textContent = `${themePreferences.surfaceOpacity}%`;
   if (pinToggle && typeof groupOrderState !== 'undefined') {
-    const pinTooltip = groupOrderState.pinEnabled ? 'Pinned order' : 'Pin order';
+    const pinTooltip = groupOrderState.pinEnabled ? '已固定排序' : '固定排序';
     pinToggle.classList.toggle('is-active', groupOrderState.pinEnabled);
     pinToggle.dataset.tooltip = pinTooltip;
     pinToggle.setAttribute('aria-label', pinTooltip);
@@ -470,7 +470,7 @@ function syncShortcutEditor() {
 
   elements.panel.hidden = !shortcutEditorState.open;
   elements.backdrop.hidden = !shortcutEditorState.open;
-  elements.title.textContent = shortcutEditorState.mode === 'edit' ? 'Edit shortcut' : 'Add shortcut';
+  elements.title.textContent = shortcutEditorState.mode === 'edit' ? '编辑快捷方式' : '添加快捷方式';
   elements.url.value = shortcutEditorState.url;
   elements.label.value = shortcutEditorState.label;
   elements.sourceButtons.forEach(button => {
@@ -486,17 +486,17 @@ function syncShortcutEditor() {
   if (elements.imageGroup) elements.imageGroup.hidden = shortcutEditorState.iconKind !== 'image';
   if (elements.svgGroup) elements.svgGroup.hidden = shortcutEditorState.iconKind !== 'svg';
 
-  const label = shortcutEditorState.label.trim() || shortcutEditorState.url.trim() || 'Shortcut';
+  const label = shortcutEditorState.label.trim() || shortcutEditorState.url.trim() || '快捷方式';
   const previewTitle = shortcutEditorState.iconKind === 'image'
-    ? 'Custom image icon'
+    ? '自定义图片图标'
     : shortcutEditorState.iconKind === 'svg'
-      ? 'SVG icon'
+      ? 'SVG 图标'
     : shortcutEditorState.iconKind === 'glyph'
-      ? 'Emoji icon'
-      : 'Website icon';
+      ? 'Emoji 图标'
+      : '网站图标';
   const previewMeta = shortcutEditorState.iconKind
-    ? 'Custom icon will replace the site favicon.'
-    : 'Upload or paste an image, or type an emoji.';
+    ? '自定义图标将替换网站图标。'
+    : '上传或粘贴图片，或输入 emoji。';
 
   if (elements.previewTitle) elements.previewTitle.textContent = previewTitle;
   if (elements.previewMeta) elements.previewMeta.textContent = previewMeta;
@@ -590,7 +590,7 @@ function setShortcutEditorSource(source) {
 
 async function applyShortcutEditorImageFile(file) {
   if (!themeCompressImageFileForStorage) {
-    throw new Error('Image compression is unavailable');
+    throw new Error('图片压缩不可用');
   }
   const dataUrl = await themeCompressImageFileForStorage(file, {
     maxBytes: 96 * 1024,
@@ -602,7 +602,7 @@ async function applyShortcutEditorImageFile(file) {
 async function saveShortcutEditorShortcut() {
   const url = normalizeShortcutUrl(shortcutEditorState.url);
   if (!url) {
-    throw new Error('Please enter a valid URL');
+    throw new Error('请输入有效的网址');
   }
 
   const shortcuts = await getQuickShortcuts();
@@ -864,10 +864,10 @@ function renderQuickShortcutCard(shortcut) {
         </span>
         <span class="quick-shortcut-label">${label}</span>
       </button>
-      <button class="quick-shortcut-edit" type="button" data-action="edit-quick-shortcut" data-shortcut-id="${safeId}" aria-label="Edit quick tab">
+      <button class="quick-shortcut-edit" type="button" data-action="edit-quick-shortcut" data-shortcut-id="${safeId}" aria-label="编辑快捷标签">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a2.25 2.25 0 1 1 3.182 3.182L10.582 17.13a4.5 4.5 0 0 1-1.897 1.13L6 19l.74-2.685a4.5 4.5 0 0 1 1.13-1.897L16.862 4.487ZM19.5 7.125 16.875 4.5" /></svg>
       </button>
-      <button class="quick-shortcut-remove" type="button" data-action="remove-quick-shortcut" data-shortcut-id="${safeId}" aria-label="Remove quick tab">
+      <button class="quick-shortcut-remove" type="button" data-action="remove-quick-shortcut" data-shortcut-id="${safeId}" aria-label="移除快捷标签">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" /></svg>
       </button>
     </div>
@@ -877,13 +877,13 @@ function renderQuickShortcutCard(shortcut) {
 function renderQuickShortcutAddCard() {
   return `
     <div class="quick-shortcut-card is-add">
-      <button class="quick-shortcut-open" type="button" data-action="add-quick-shortcut" aria-label="Add quick tab">
+      <button class="quick-shortcut-open" type="button" data-action="add-quick-shortcut" aria-label="添加快捷标签">
         <span class="quick-shortcut-icon-wrap">
           <svg class="quick-shortcut-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 5.25v13.5m6.75-6.75H5.25" />
           </svg>
         </span>
-        <span class="quick-shortcut-label">Add link</span>
+        <span class="quick-shortcut-label">添加链接</span>
       </button>
     </div>
   `;
@@ -910,7 +910,7 @@ async function handleShortcutEditorPaste() {
   }
 
   if (!navigator.clipboard?.read) {
-    showToast('Press Cmd/Ctrl+V inside the editor to paste an image or SVG');
+    showToast('在编辑器内按 Cmd/Ctrl+V 粘贴图片或 SVG');
     return;
   }
 
@@ -922,7 +922,7 @@ async function handleShortcutEditorPaste() {
       const blob = await item.getType(imageType);
       const file = new File([blob], 'shortcut-icon.png', { type: imageType });
       await applyShortcutEditorImageFile(file);
-      showToast('Shortcut icon pasted');
+      showToast('快捷方式图标已粘贴');
       return;
     }
 
@@ -934,12 +934,12 @@ async function handleShortcutEditorPaste() {
       const normalized = extractIconFromClipboardHtml(html);
       if (normalized.kind) {
         setShortcutEditorIcon(normalized.value);
-        showToast(normalized.kind === 'svg' ? 'SVG icon pasted' : 'Shortcut icon pasted');
+        showToast(normalized.kind === 'svg' ? 'SVG 图标已粘贴' : '快捷方式图标已粘贴');
         return;
       }
       const htmlImageMatch = html.match(/<img[^>]+src=["']([^"']+)["']/i);
       if (htmlImageMatch?.[1] && isTransientClipboardReference(htmlImageMatch[1])) {
-        showToast('This clipboard image is a temporary file reference. Use Cmd/Ctrl+V instead.');
+        showToast('此剪贴板图片是临时文件引用，请使用 Cmd/Ctrl+V 粘贴。');
         return;
       }
     }
@@ -950,18 +950,18 @@ async function handleShortcutEditorPaste() {
       const normalized = normalizeShortcutIcon(text);
       if (normalized.kind === 'svg' || /^data:image\//i.test(String(normalized.value || ''))) {
         setShortcutEditorIcon(normalized.value);
-        showToast(normalized.kind === 'svg' ? 'SVG icon pasted' : 'Shortcut icon pasted');
+        showToast(normalized.kind === 'svg' ? 'SVG 图标已粘贴' : '快捷方式图标已粘贴');
         return;
       }
       if (isTransientClipboardReference(text)) {
-        showToast('This clipboard image is a temporary file reference. Use Cmd/Ctrl+V instead.');
+        showToast('此剪贴板图片是临时文件引用，请使用 Cmd/Ctrl+V 粘贴。');
         return;
       }
     }
 
-    showToast('Clipboard does not contain an image or SVG');
+    showToast('剪贴板不包含图片或 SVG');
   } catch (err) {
-    showToast('Use Cmd/Ctrl+V inside the editor if direct clipboard access is unavailable');
+    showToast('如果无法直接访问剪贴板，请在编辑器内使用 Cmd/Ctrl+V');
   }
 }
 
@@ -992,7 +992,7 @@ async function tryShortcutEditorPasteViaExecCommand() {
           e.preventDefault();
           try {
             await applyShortcutEditorImageFile(file);
-            showToast('Shortcut icon pasted');
+            showToast('快捷方式图标已粘贴');
             cleanup(true);
             return;
           } catch {
@@ -1007,7 +1007,7 @@ async function tryShortcutEditorPasteViaExecCommand() {
       if (normalizedFromHtml.kind) {
         e.preventDefault();
         setShortcutEditorIcon(normalizedFromHtml.value);
-        showToast(normalizedFromHtml.kind === 'svg' ? 'SVG icon pasted' : 'Shortcut icon pasted');
+        showToast(normalizedFromHtml.kind === 'svg' ? 'SVG 图标已粘贴' : '快捷方式图标已粘贴');
         cleanup(true);
         return;
       }
@@ -1055,7 +1055,7 @@ document.addEventListener('click', async (e) => {
     const shortcuts = await getQuickShortcuts();
     await saveQuickShortcuts(shortcuts.filter(item => item.id !== shortcutId));
     await renderQuickShortcuts();
-    showToast('Quick tab removed');
+    showToast('快捷标签已移除');
     return;
   }
 
@@ -1211,9 +1211,9 @@ document.addEventListener('change', async (e) => {
 
   try {
     await applyShortcutEditorImageFile(file);
-    showToast('Shortcut icon updated');
+    showToast('快捷方式图标已更新');
   } catch (err) {
-    showToast(err?.message || 'Could not use shortcut image');
+    showToast(err?.message || '无法使用快捷方式图片');
   }
 });
 
@@ -1227,9 +1227,9 @@ document.addEventListener('paste', async (e) => {
     e.preventDefault();
     try {
       await applyShortcutEditorImageFile(file);
-      showToast('Shortcut icon pasted');
+      showToast('快捷方式图标已粘贴');
     } catch (err) {
-      showToast(err?.message || 'Could not paste shortcut image');
+      showToast(err?.message || '无法粘贴快捷方式图片');
     }
     return;
   }
@@ -1239,7 +1239,7 @@ document.addEventListener('paste', async (e) => {
   if (normalizedFromHtml.kind) {
     e.preventDefault();
     setShortcutEditorIcon(normalizedFromHtml.value);
-    showToast(normalizedFromHtml.kind === 'svg' ? 'SVG icon pasted' : 'Shortcut icon pasted');
+    showToast(normalizedFromHtml.kind === 'svg' ? 'SVG 图标已粘贴' : '快捷方式图标已粘贴');
     return;
   }
 
@@ -1248,7 +1248,7 @@ document.addEventListener('paste', async (e) => {
   if (normalized.kind === 'svg') {
     e.preventDefault();
     setShortcutEditorIcon(normalized.value);
-    showToast('SVG icon pasted');
+    showToast('SVG 图标已粘贴');
   }
 });
 
@@ -1259,9 +1259,9 @@ document.addEventListener('submit', async (e) => {
   try {
     const mode = shortcutEditorState.mode;
     await saveShortcutEditorShortcut();
-    showToast(mode === 'edit' ? 'Quick tab updated' : 'Quick tab added');
+    showToast(mode === 'edit' ? '快捷标签已更新' : '快捷标签已添加');
   } catch (err) {
-    showToast(err?.message || 'Could not save shortcut');
+    showToast(err?.message || '无法保存快捷方式');
   }
 });
 

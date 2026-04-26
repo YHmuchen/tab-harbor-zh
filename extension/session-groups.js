@@ -34,10 +34,10 @@
   function addSessionGroup(state, name) {
     const normalizedState = normalizeSessionGroups(state);
     const cleanName = String(name || '').trim();
-    if (!cleanName) throw new Error('Group name is required');
+    if (!cleanName) throw new Error('分组名称为必填');
 
     const exists = normalizedState.groups.some(group => group.name.toLowerCase() === cleanName.toLowerCase());
-    if (exists) throw new Error('A group with that name already exists');
+    if (exists) throw new Error('已存在同名分组');
 
     const group = {
       id: `session-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
@@ -57,7 +57,7 @@
   function assignTabToSessionGroup(state, tabId, groupId) {
     const normalizedState = normalizeSessionGroups(state);
     const exists = normalizedState.groups.some(group => group.id === String(groupId));
-    if (!exists) throw new Error('Group not found');
+    if (!exists) throw new Error('未找到分组');
 
     return {
       ...normalizedState,

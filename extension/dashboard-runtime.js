@@ -248,7 +248,7 @@ function updateGroupNavButtonIcon(groupKey) {
   const button = document.querySelector(`.group-nav-button[data-group-id="${CSS.escape(String(groupKey))}"]`);
   if (!group || !button || !runtimeGetGroupIcon) return;
 
-  const label = group.domain === '__landing-pages__' ? 'Homepages' : (group.label || friendlyDomain(group.domain));
+  const label = group.domain === '__landing-pages__' ? '主页' : (group.label || friendlyDomain(group.domain));
   const orderedGroup = {
     ...group,
     tabs: getOrderedUniqueTabsForGroup(group),
@@ -662,18 +662,18 @@ function buildMoveMenu(tab) {
         type="button"
         data-action="toggle-move-menu"
         data-tab-id="${tab.id}"
-        aria-label="Move to group"
+        aria-label="移至分组"
         aria-expanded="false"
-        title="Move to group"
+        title="移至分组"
       >
         ${ICONS.move}
       </button>
       <div class="chip-move-menu" hidden>
-        ${groupButtons || '<div class="move-menu-empty">No groups yet</div>'}
+        ${groupButtons || '<div class="move-menu-empty">暂无分组</div>'}
         <button class="move-menu-btn move-menu-btn-primary" type="button" data-action="move-tab-to-new-group" data-tab-id="${tab.id}">
-          + New group
+          + 新建分组
         </button>
-        ${currentGroupId ? `<button class="move-menu-btn" type="button" data-action="move-tab-to-original" data-tab-id="${tab.id}">Back to original group</button>` : ''}
+        ${currentGroupId ? `<button class="move-menu-btn" type="button" data-action="move-tab-to-original" data-tab-id="${tab.id}">回到原始分组</button>` : ''}
       </div>
     </div>`;
 }
@@ -931,10 +931,10 @@ function buildOverflowChips(hiddenTabs, urlCounts = {}) {
       <span class="chip-text">${label}</span>${dupeTag}
       <div class="chip-actions">
         ${buildMoveMenu(tab)}
-        <button class="chip-action chip-save" type="button" data-action="defer-single-tab" data-tab-url="${safeUrl}" data-tab-title="${safeTitle}" aria-label="Save for later" title="Save for later">
+        <button class="chip-action chip-save" type="button" data-action="defer-single-tab" data-tab-url="${safeUrl}" data-tab-title="${safeTitle}" aria-label="保存至稍后阅读" title="保存至稍后阅读">
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z" /></svg>
         </button>
-        <button class="chip-action chip-close" type="button" data-action="close-single-tab" data-tab-url="${safeUrl}" aria-label="Close this tab" title="Close this tab">
+        <button class="chip-action chip-close" type="button" data-action="close-single-tab" data-tab-url="${safeUrl}" aria-label="关闭此标签" title="关闭此标签">
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" /></svg>
         </button>
       </div>
@@ -974,12 +974,12 @@ function renderDomainCard(group) {
 
   const tabBadge = `<span class="open-tabs-badge">
     ${ICONS.tabs}
-    ${tabCount} tab${tabCount !== 1 ? 's' : ''} open
+    ${tabCount} 个标签页
   </span>`;
 
   const dupeBadge = hasDupes
     ? `<span class="open-tabs-badge is-duplicate">
-        ${totalExtras} duplicate${totalExtras !== 1 ? 's' : ''}
+        ${totalExtras} 个重复
       </span>`
     : '';
 
@@ -1013,7 +1013,7 @@ function renderDomainCard(group) {
     const fallbackUrl = iconData.sources[1] || '';
     const fallbackLabel = runtimeGetFallbackLabel(label, iconData.hostname);
     return `<div class="page-chip clickable${chipClass}" data-action="focus-tab" data-tab-url="${safeUrl}" data-chip-sort-id="${safeSortId}" data-chip-group-id="${safeGroupId}" aria-label="${safeTitle}">
-      <button class="drawer-reorder-handle chip-reorder-handle" type="button" data-chip-drag-handle="tab" aria-label="Drag to reorder tab">
+      <button class="drawer-reorder-handle chip-reorder-handle" type="button" data-chip-drag-handle="tab" aria-label="拖拽排序标签">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8 6h.01M8 12h.01M8 18h.01M16 6h.01M16 12h.01M16 18h.01" /></svg>
       </button>
       ${faviconUrl ? `<img class="chip-favicon" src="${faviconUrl}" alt="" onerror="handleIconError(this, '${fallbackUrl}')">` : ''}
@@ -1021,10 +1021,10 @@ function renderDomainCard(group) {
       <span class="chip-text">${label}</span>${dupeTag}
       <div class="chip-actions">
         ${buildMoveMenu(tab)}
-        <button class="chip-action chip-save" data-action="defer-single-tab" data-tab-url="${safeUrl}" data-tab-title="${safeTitle}" title="Save for later">
+        <button class="chip-action chip-save" data-action="defer-single-tab" data-tab-url="${safeUrl}" data-tab-title="${safeTitle}" title="保存至稍后阅读">
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z" /></svg>
         </button>
-        <button class="chip-action chip-close" data-action="close-single-tab" data-tab-url="${safeUrl}" title="Close this tab">
+        <button class="chip-action chip-close" data-action="close-single-tab" data-tab-url="${safeUrl}" title="关闭此标签">
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" /></svg>
         </button>
       </div>
@@ -1034,7 +1034,7 @@ function renderDomainCard(group) {
   const closeAllButton = `
       <button class="action-btn close-tabs" type="button" data-action="close-domain-tabs" data-domain-id="${stableId}">
         ${ICONS.close}
-        Close group
+        关闭分组
       </button>`;
 
   let actionsHtml = '';
@@ -1042,7 +1042,7 @@ function renderDomainCard(group) {
     const dupeUrlsEncoded = dupeUrls.map(([url]) => encodeURIComponent(url)).join(',');
     actionsHtml += `
       <button class="action-btn" type="button" data-action="dedup-keep-one" data-dupe-urls="${dupeUrlsEncoded}">
-        Close ${totalExtras} duplicate${totalExtras !== 1 ? 's' : ''}
+        关闭 ${totalExtras} 个重复标签
       </button>`;
   }
 
@@ -1052,7 +1052,7 @@ function renderDomainCard(group) {
       <div class="mission-content">
         <div class="mission-top">
           <div class="mission-heading">
-            <span class="mission-name">${isLanding ? 'Homepages' : (group.label || friendlyDomain(group.domain))}</span>
+            <span class="mission-name">${isLanding ? '主页' : (group.label || friendlyDomain(group.domain))}</span>
             ${tabBadge}
             ${dupeBadge}
           </div>
@@ -1063,7 +1063,7 @@ function renderDomainCard(group) {
       </div>
       <div class="mission-meta">
         <div class="mission-page-count">${tabCount}</div>
-        <div class="mission-page-label">tabs</div>
+        <div class="mission-page-label">标签页</div>
       </div>
     </div>`;
 }
@@ -1071,7 +1071,7 @@ function renderDomainCard(group) {
 function renderGroupNav(group) {
   const stableId = getStableGroupId(group.domain);
   const isLanding = group.domain === '__landing-pages__';
-  const label = isLanding ? 'Homepages' : (group.label || friendlyDomain(group.domain));
+  const label = isLanding ? '主页' : (group.label || friendlyDomain(group.domain));
   const orderedGroup = {
     ...group,
     tabs: getOrderedUniqueTabsForGroup(group),
@@ -1103,7 +1103,7 @@ function renderGroupNavArea(groups) {
       ${groups.map(group => renderGroupNav(group)).join('')}
     </div>
     <div class="group-nav-tools">
-      <button class="header-theme-trigger" id="themeMenuTrigger" type="button" data-action="toggle-theme-menu" data-tooltip="Desk settings" aria-label="Desk settings" aria-expanded="false" aria-controls="themeMenuPanel">
+      <button class="header-theme-trigger" id="themeMenuTrigger" type="button" data-action="toggle-theme-menu" data-tooltip="桌面设置" aria-label="桌面设置" aria-expanded="false" aria-controls="themeMenuPanel">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 7.5h15m-12 4.5h9m-6 4.5h3" />
           <circle cx="7.5" cy="7.5" r="1.5" fill="currentColor" stroke="none" />
@@ -1114,28 +1114,28 @@ function renderGroupNavArea(groups) {
       <button class="group-pin-toggle ${groupOrderState.pinEnabled ? 'is-active' : ''}" id="headerPinToggle" type="button" data-action="toggle-pin-order" data-tooltip="${pinTooltip}" aria-label="${pinTooltip}" aria-pressed="${groupOrderState.pinEnabled}">
         ${ICONS.pin}
       </button>
-      <div class="theme-menu" id="themeMenuPanel" hidden role="dialog" aria-label="Desk settings panel">
+      <div class="theme-menu" id="themeMenuPanel" hidden role="dialog" aria-label="桌面设置面板">
         <div class="theme-menu-section">
-          <div class="theme-menu-label">Desk palette</div>
+          <div class="theme-menu-label">桌面配色</div>
           <div class="theme-options" id="themeOptions"></div>
         </div>
         <div class="theme-menu-section">
-          <div class="theme-menu-label">Desk backdrop</div>
+          <div class="theme-menu-label">桌面背景</div>
           <div class="theme-menu-actions">
-            <button class="theme-menu-action" type="button" data-action="open-background-picker">Upload image</button>
-            <button class="theme-menu-action is-secondary" type="button" data-action="clear-custom-background">Clear</button>
+            <button class="theme-menu-action" type="button" data-action="open-background-picker">上传图片</button>
+            <button class="theme-menu-action is-secondary" type="button" data-action="clear-custom-background">清除</button>
           </div>
         </div>
         <div class="theme-menu-section">
           <div class="theme-menu-row">
-            <div class="theme-menu-label">Surface depth</div>
+            <div class="theme-menu-label">表面深度</div>
             <div class="theme-range-value" id="themeTransparencyValue">14%</div>
           </div>
           <input
             class="theme-range"
             id="themeTransparencyRange"
             type="range"
-            aria-label="Surface depth"
+            aria-label="表面深度"
             min="2"
             max="60"
             step="1"
@@ -1325,8 +1325,8 @@ async function renderStaticDashboard() {
   const openTabsGroupNav     = document.getElementById('openTabsGroupNav');
 
   if (domainGroups.length > 0 && openTabsSection) {
-    if (openTabsSectionTitle) openTabsSectionTitle.textContent = 'Open tabs';
-    openTabsSectionCount.innerHTML = `<span class="section-summary">${realTabs.length} tab${realTabs.length !== 1 ? 's' : ''} across ${domainGroups.length} group${domainGroups.length !== 1 ? 's' : ''}</span><button class="action-btn close-tabs section-action" type="button" data-action="close-all-open-tabs">${ICONS.close} Close all tabs</button>`;
+    if (openTabsSectionTitle) openTabsSectionTitle.textContent = '打开的标签页';
+    openTabsSectionCount.innerHTML = `<span class="section-summary">${realTabs.length} 个标签页 / ${domainGroups.length} 个分组</span><button class="action-btn close-tabs section-action" type="button" data-action="close-all-open-tabs">${ICONS.close} 关闭全部标签</button>`;
     openTabsMissionsEl.innerHTML = domainGroups.map(g => renderDomainCard(g)).join('');
     if (openTabsGroupNav) {
       openTabsGroupNav.innerHTML = renderGroupNavArea(domainGroups);
@@ -1410,7 +1410,7 @@ document.addEventListener('click', async (e) => {
     const themeId = actionEl.dataset.themeId || 'paper';
     await saveThemePreferences({ themeId });
     setThemeMenuOpen(false, { restoreFocus: true });
-    showToast('Theme updated');
+    showToast('主题已更新');
     return;
   }
 
@@ -1422,7 +1422,7 @@ document.addEventListener('click', async (e) => {
   if (action === 'clear-custom-background') {
     await saveThemePreferences({ customBackground: '' });
     setThemeMenuOpen(false, { restoreFocus: true });
-    showToast('Background cleared');
+    showToast('背景已清除');
     return;
   }
 
@@ -1436,7 +1436,7 @@ document.addEventListener('click', async (e) => {
       banner.style.opacity = '0';
       setTimeout(() => { banner.style.display = 'none'; banner.style.opacity = '1'; }, 400);
     }
-    showToast('Closed extra Tab Harbor tabs');
+    showToast('已关闭多余的 Tab Harbor 标签页');
     return;
   }
 
@@ -1478,7 +1478,7 @@ document.addEventListener('click', async (e) => {
     const tabId = Number(actionEl.dataset.tabId);
     if (!tabId) return;
 
-    const nextName = window.prompt('New group name');
+    const nextName = window.prompt('新分组名称');
     if (!nextName || !nextName.trim()) {
       closeMoveMenus();
       return;
@@ -1492,7 +1492,7 @@ document.addEventListener('click', async (e) => {
       await renderDashboard();
       showToast(`Created ${created.group.name}`);
     } catch (err) {
-      showToast(err.message || 'Could not create group');
+      showToast(err.message || '无法创建分组');
     }
     return;
   }
@@ -1510,7 +1510,7 @@ document.addEventListener('click', async (e) => {
     await saveSessionGroups(nextState);
     closeMoveMenus();
     await renderDashboard();
-    showToast('Moved back to original group');
+    showToast('已移回原始分组');
     return;
   }
 
@@ -1541,7 +1541,7 @@ document.addEventListener('click', async (e) => {
     );
     await saveGroupOrder(nextState);
     await renderDashboard();
-    showToast(nextState.pinEnabled ? 'Pinned current order' : 'Pin order turned off');
+    showToast(nextState.pinEnabled ? '已固定当前排序' : '已关闭固定排序');
     return;
   }
 
@@ -1597,7 +1597,7 @@ document.addEventListener('click', async (e) => {
     const statTabs = document.getElementById('statTabs');
     if (statTabs) statTabs.textContent = openTabs.length;
 
-    showToast('Tab closed');
+    showToast('标签已关闭');
     return;
   }
 
@@ -1613,7 +1613,7 @@ document.addEventListener('click', async (e) => {
       await saveTabForLater({ url: tabUrl, title: tabTitle });
     } catch (err) {
       console.error('[tab-harbor] Failed to save tab:', err);
-      showToast('Failed to save tab');
+      showToast('保存标签失败');
       return;
     }
 
@@ -1633,7 +1633,7 @@ document.addEventListener('click', async (e) => {
       setTimeout(() => chip.remove(), 200);
     }
 
-    showToast('Saved for later');
+    showToast('已保存至稍后阅读');
     await renderDeferredColumn();
     return;
   }
@@ -1697,7 +1697,7 @@ document.addEventListener('click', async (e) => {
       }, 300);
     }
 
-    showToast('Restored to open tabs');
+    showToast('已恢复至打开的标签页');
     return;
   }
 
@@ -1708,7 +1708,7 @@ document.addEventListener('click', async (e) => {
 
     await deleteArchivedTab(id);
     await renderDeferredColumn();
-    showToast('Removed from archive');
+    showToast('已从归档中移除');
     return;
   }
 
@@ -1716,7 +1716,7 @@ document.addEventListener('click', async (e) => {
   if (action === 'clear-archive') {
     await clearArchivedTabs();
     await renderDeferredColumn();
-    showToast('Archive cleared');
+    showToast('归档已清除');
     return;
   }
 
@@ -1748,8 +1748,8 @@ document.addEventListener('click', async (e) => {
     const idx = domainGroups.indexOf(group);
     if (idx !== -1) domainGroups.splice(idx, 1);
 
-    const groupLabel = group.domain === '__landing-pages__' ? 'Homepages' : (group.label || friendlyDomain(group.domain));
-    showToast(`Closed ${urls.length} tab${urls.length !== 1 ? 's' : ''} from ${groupLabel}`);
+    const groupLabel = group.domain === '__landing-pages__' ? '主页' : (group.label || friendlyDomain(group.domain));
+    showToast(`已从 ${groupLabel} 关闭 ${urls.length} 个标签`);
 
     const statTabs = document.getElementById('statTabs');
     if (statTabs) statTabs.textContent = openTabs.length;
@@ -1778,7 +1778,7 @@ document.addEventListener('click', async (e) => {
         setTimeout(() => b.remove(), 200);
       });
       card.querySelectorAll('.open-tabs-badge').forEach(badge => {
-        if (badge.textContent.includes('duplicate')) {
+        if (badge.textContent.includes('个重复')) {
           badge.style.transition = 'opacity 0.2s';
           badge.style.opacity    = '0';
           setTimeout(() => badge.remove(), 200);
@@ -1788,7 +1788,7 @@ document.addEventListener('click', async (e) => {
       card.classList.add('has-neutral-bar');
     }
 
-    showToast('Closed duplicates, kept one copy each');
+    showToast('已关闭重复标签，每个保留一份');
     return;
   }
 
@@ -1808,7 +1808,7 @@ document.addEventListener('click', async (e) => {
       animateCardOut(c);
     });
 
-    showToast('All tabs closed. Fresh start.');
+    showToast('所有标签已关闭。全新开始。');
     return;
   }
 });
@@ -1948,9 +1948,9 @@ document.addEventListener('click', async (e) => {
   }
 
   if (action === 'create-todo') {
-    const title = window.prompt('Todo title');
+    const title = window.prompt('待办标题');
     if (!title || !title.trim()) return;
-    const description = window.prompt('Todo details (optional)') || '';
+    const description = window.prompt('待办详情（可选）') || '';
     await createTodoItem({ title, description });
     drawerView = 'todos';
     todoDetailId = '';
@@ -2254,9 +2254,9 @@ document.addEventListener('change', async (e) => {
     const customBackground = await compressImageFileForStorage(file);
     await saveThemePreferences({ customBackground });
     setThemeMenuOpen(false, { restoreFocus: true });
-    showToast('Background updated');
+    showToast('背景已更新');
   } catch (err) {
-    showToast(err?.message || 'Could not load background');
+    showToast(err?.message || '无法加载背景');
   }
 });
 

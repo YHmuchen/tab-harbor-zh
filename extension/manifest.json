@@ -1,13 +1,13 @@
 {
   "manifest_version": 3,
-  "name": "Tab Harbor",
+  "name": "Tab Harbor - 标签页工作台",
   "version": "1.0.0",
-  "description": "A new tab dashboard for organizing open tabs, quick links, todos, and saved reads in one calm workspace.",
+  "description": "一个更安静的新标签页工作台，用于整理打开的标签页、快捷链接、待办事项和稍后阅读。",
   "permissions": ["tabs", "storage", "search", "clipboardRead"],
   "chrome_url_overrides": { "newtab": "index.html" },
   "background": { "service_worker": "background.js" },
   "action": {
-    "default_title": "Tab Harbor",
+    "default_title": "Tab Harbor - 标签页工作台",
     "default_icon": {
       "16": "icons/icon16.png",
       "48": "icons/icon48.png"
